@@ -1,0 +1,83 @@
+<svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- Background -->
+  <rect width="760" height="420" fill="#0f172a" rx="14"/>
+
+  <!-- Title -->
+  <text x="380" y="36" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Tasks 3–5 — PersistentVolume → PVC → Pod</text>
+
+  <!-- === PV Box === -->
+  <rect x="30" y="60" width="195" height="195" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
+  <text x="128" y="86" text-anchor="middle" fill="#8b5cf6" font-size="13" font-weight="700">PersistentVolume</text>
+  <text x="128" y="106" text-anchor="middle" fill="#64748b" font-size="10">my-pv</text>
+
+  <rect x="52" y="116" width="152" height="120" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="128" y="136" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">spec:</text>
+  <text x="128" y="154" text-anchor="middle" fill="#e2e8f0" font-size="11">capacity: 1Gi</text>
+  <text x="128" y="172" text-anchor="middle" fill="#e2e8f0" font-size="11">accessModes:</text>
+  <text x="128" y="190" text-anchor="middle" fill="#a3e635" font-size="11">  ReadWriteOnce</text>
+  <text x="128" y="208" text-anchor="middle" fill="#e2e8f0" font-size="11">reclaimPolicy:</text>
+  <text x="128" y="226" text-anchor="middle" fill="#f59e0b" font-size="11">  Retain</text>
+
+  <!-- PV status badge -->
+  <rect x="52" y="270" width="152" height="28" rx="14" fill="#1a1a35" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="128" y="289" text-anchor="middle" fill="#8b5cf6" font-size="12" font-weight="700">STATUS: Available → Bound</text>
+
+  <!-- === PVC Box === -->
+  <rect x="283" y="60" width="195" height="195" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="380" y="86" text-anchor="middle" fill="#3b82f6" font-size="13" font-weight="700">PersistentVolumeClaim</text>
+  <text x="380" y="106" text-anchor="middle" fill="#64748b" font-size="10">my-pvc</text>
+
+  <rect x="305" y="116" width="152" height="120" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="380" y="136" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">spec:</text>
+  <text x="380" y="154" text-anchor="middle" fill="#e2e8f0" font-size="11">resources: 500Mi</text>
+  <text x="380" y="172" text-anchor="middle" fill="#e2e8f0" font-size="11">accessModes:</text>
+  <text x="380" y="190" text-anchor="middle" fill="#a3e635" font-size="11">  ReadWriteOnce</text>
+  <text x="380" y="210" text-anchor="middle" fill="#64748b" font-size="10">K8s finds matching PV</text>
+  <text x="380" y="228" text-anchor="middle" fill="#64748b" font-size="10">automatically</text>
+
+  <!-- PVC status badge -->
+  <rect x="305" y="270" width="152" height="28" rx="14" fill="#0f2040" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="380" y="289" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">STATUS: Bound ✓</text>
+
+  <!-- === Pod Box === -->
+  <rect x="536" y="60" width="195" height="195" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/>
+  <text x="633" y="86" text-anchor="middle" fill="#10b981" font-size="13" font-weight="700">Pod</text>
+  <text x="633" y="106" text-anchor="middle" fill="#64748b" font-size="10">pvc-demo (nginx)</text>
+
+  <rect x="558" y="116" width="152" height="120" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="633" y="138" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">volumes:</text>
+  <text x="633" y="156" text-anchor="middle" fill="#e2e8f0" font-size="11">claimName: my-pvc</text>
+  <text x="633" y="176" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">volumeMounts:</text>
+  <text x="633" y="194" text-anchor="middle" fill="#e2e8f0" font-size="11">mountPath:</text>
+  <text x="633" y="212" text-anchor="middle" fill="#a3e635" font-size="10">/usr/share/nginx/html</text>
+  <text x="633" y="230" text-anchor="middle" fill="#64748b" font-size="10">data persists across restarts</text>
+
+  <!-- Pod status badge -->
+  <rect x="558" y="270" width="152" height="28" rx="14" fill="#0f2a1a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="633" y="289" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Data Persists ✓</text>
+
+  <!-- Arrow PV → PVC -->
+  <defs>
+    <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#8b5cf6"/>
+    </marker>
+    <marker id="arrowBlue2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <line x1="225" y1="157" x2="283" y2="157" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <text x="254" y="148" text-anchor="middle" fill="#8b5cf6" font-size="10" font-weight="600">Bound</text>
+  <text x="254" y="162" text-anchor="middle" fill="#64748b" font-size="9">K8s matches</text>
+
+  <line x1="478" y1="157" x2="536" y2="157" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrowBlue2)"/>
+  <text x="507" y="148" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="600">Claims</text>
+  <text x="507" y="162" text-anchor="middle" fill="#64748b" font-size="9">referenced by</text>
+
+  <!-- Bottom note -->
+  <rect x="30" y="318" width="700" height="78" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="380" y="340" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">Persistence Test</text>
+  <text x="380" y="360" text-anchor="middle" fill="#94a3b8" font-size="11">kubectl exec pvc-demo -- sh -c 'echo persistent &gt; /usr/share/nginx/html/test.txt'</text>
+  <text x="380" y="378" text-anchor="middle" fill="#94a3b8" font-size="11">kubectl delete pod pvc-demo &amp;&amp; kubectl apply -f 05-pod-with-pvc.yaml</text>
+  <text x="380" y="396" text-anchor="middle" fill="#10b981" font-size="11">→  cat /usr/share/nginx/html/test.txt  ✓  file still exists!</text>
+</svg>

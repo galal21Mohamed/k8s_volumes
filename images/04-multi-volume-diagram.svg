@@ -1,0 +1,77 @@
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- Background -->
+  <rect width="760" height="430" fill="#0f172a" rx="14"/>
+
+  <!-- Title -->
+  <text x="380" y="36" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Task 6 — Multi-Volume Pod Architecture</text>
+
+  <!-- Pod outer boundary -->
+  <rect x="250" y="55" width="260" height="200" rx="12" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="7,4"/>
+  <text x="380" y="76" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600">Pod: multi-volume-demo</text>
+
+  <!-- Pod container box -->
+  <rect x="270" y="88" width="220" height="150" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="380" y="110" text-anchor="middle" fill="#6366f1" font-size="12" font-weight="700">nginx container</text>
+
+  <!-- Mount points inside container -->
+  <rect x="285" y="120" width="190" height="30" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+  <text x="380" y="140" text-anchor="middle" fill="#f59e0b" font-size="10">/tmp/cache   ← cache-vol</text>
+
+  <rect x="285" y="158" width="190" height="30" rx="5" fill="#0f172a" stroke="#3b82f6" stroke-width="1"/>
+  <text x="380" y="178" text-anchor="middle" fill="#3b82f6" font-size="10">/data          ← data-vol</text>
+
+  <rect x="285" y="196" width="190" height="30" rx="5" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+  <text x="380" y="216" text-anchor="middle" fill="#10b981" font-size="10">/etc/config  ← config-vol</text>
+
+  <!-- === Volume 1 — emptyDir (left) === -->
+  <rect x="30" y="80" width="175" height="155" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="118" y="103" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">cache-vol</text>
+  <text x="118" y="121" text-anchor="middle" fill="#94a3b8" font-size="10">type: emptyDir</text>
+  <rect x="50" y="130" width="136" height="35" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="118" y="148" text-anchor="middle" fill="#a3e635" font-size="10">medium: Memory</text>
+  <text x="118" y="162" text-anchor="middle" fill="#64748b" font-size="9">(RAM-backed)</text>
+
+  <text x="118" y="188" text-anchor="middle" fill="#94a3b8" font-size="10">mount: /tmp/cache</text>
+  <text x="118" y="205" text-anchor="middle" fill="#64748b" font-size="9">fast ephemeral scratch space</text>
+  <text x="118" y="220" text-anchor="middle" fill="#64748b" font-size="9">deleted on pod termination</text>
+
+  <!-- === Volume 2 — PVC (bottom) === -->
+  <rect x="275" y="295" width="210" height="115" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+  <text x="380" y="318" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">data-vol</text>
+  <text x="380" y="336" text-anchor="middle" fill="#94a3b8" font-size="10">type: PersistentVolumeClaim</text>
+  <rect x="295" y="345" width="170" height="28" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="380" y="363" text-anchor="middle" fill="#a3e635" font-size="10">claimName: app-pvc</text>
+  <text x="380" y="390" text-anchor="middle" fill="#94a3b8" font-size="10">mount: /data</text>
+  <text x="380" y="406" text-anchor="middle" fill="#64748b" font-size="9">data persists across pod restarts</text>
+
+  <!-- === Volume 3 — ConfigMap (right) === -->
+  <rect x="555" y="80" width="175" height="155" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="643" y="103" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">config-vol</text>
+  <text x="643" y="121" text-anchor="middle" fill="#94a3b8" font-size="10">type: ConfigMap</text>
+  <rect x="572" y="130" width="138" height="35" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="643" y="148" text-anchor="middle" fill="#a3e635" font-size="10">name: app-config</text>
+  <text x="643" y="162" text-anchor="middle" fill="#64748b" font-size="9">KEY=value</text>
+  <text x="643" y="188" text-anchor="middle" fill="#94a3b8" font-size="10">mount: /etc/config</text>
+  <text x="643" y="205" text-anchor="middle" fill="#64748b" font-size="9">read-only config files</text>
+  <text x="643" y="220" text-anchor="middle" fill="#64748b" font-size="9">injected into container</text>
+
+  <!-- Arrows: volumes → pod -->
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- cache-vol → pod -->
+  <line x1="205" y1="155" x2="270" y2="135" stroke="#f59e0b" stroke-width="2" marker-end="url(#a1)"/>
+  <!-- pvc → pod -->
+  <line x1="380" y1="295" x2="380" y2="255" stroke="#3b82f6" stroke-width="2" marker-end="url(#a2)"/>
+  <!-- configmap → pod -->
+  <line x1="555" y1="155" x2="490" y2="215" stroke="#10b981" stroke-width="2" marker-end="url(#a3)"/>
+</svg>

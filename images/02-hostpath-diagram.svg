@@ -1,0 +1,66 @@
+<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- Background -->
+  <rect width="720" height="400" fill="#0f172a" rx="14"/>
+
+  <!-- Title -->
+  <text x="360" y="38" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Task 2 — hostPath: Serve Files from Node</text>
+
+  <!-- Node box -->
+  <rect x="40" y="58" width="260" height="300" rx="12" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="170" y="82" text-anchor="middle" fill="#6366f1" font-size="13" font-weight="700">Minikube Node</text>
+
+  <!-- Node filesystem -->
+  <rect x="65" y="98" width="210" height="100" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="170" y="120" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">Node Filesystem</text>
+  <text x="170" y="142" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">/tmp/webdata/</text>
+  <text x="170" y="162" text-anchor="middle" fill="#10b981" font-size="11">index.html</text>
+  <text x="170" y="180" text-anchor="middle" fill="#64748b" font-size="10">&lt;h1&gt;From the Node!&lt;/h1&gt;</text>
+
+  <!-- minikube ssh command -->
+  <rect x="65" y="215" width="210" height="50" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="170" y="235" text-anchor="middle" fill="#64748b" font-size="10">$ minikube ssh --</text>
+  <text x="170" y="252" text-anchor="middle" fill="#a3e635" font-size="10">'echo "..." &gt; /tmp/webdata/index.html'</text>
+
+  <!-- live update note -->
+  <rect x="65" y="282" width="210" height="56" rx="6" fill="#1e3a1e" stroke="#10b981" stroke-width="1.5"/>
+  <text x="170" y="302" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">✓ Live Updates</text>
+  <text x="170" y="318" text-anchor="middle" fill="#94a3b8" font-size="10">Change file on node →</text>
+  <text x="170" y="333" text-anchor="middle" fill="#94a3b8" font-size="10">pod sees changes instantly</text>
+
+  <!-- Arrow (hostPath mount) -->
+  <line x1="300" y1="200" x2="380" y2="200" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowYellow)" marker-start="url(#arrowYellowBack)"/>
+  <text x="340" y="190" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="600">hostPath</text>
+  <text x="340" y="215" text-anchor="middle" fill="#64748b" font-size="10">mount</text>
+
+  <!-- Pod box -->
+  <rect x="380" y="58" width="300" height="300" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+  <text x="530" y="82" text-anchor="middle" fill="#3b82f6" font-size="13" font-weight="700">Pod: hostpath-demo</text>
+
+  <!-- nginx container -->
+  <rect x="405" y="98" width="250" height="100" rx="8" fill="#0f172a" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="530" y="120" text-anchor="middle" fill="#6366f1" font-size="11" font-weight="600">Container: nginx</text>
+  <text x="530" y="145" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">/usr/share/nginx/html</text>
+  <text x="530" y="165" text-anchor="middle" fill="#94a3b8" font-size="10">← mapped from /tmp/webdata</text>
+  <text x="530" y="182" text-anchor="middle" fill="#64748b" font-size="10">serves index.html on port 80</text>
+
+  <!-- curl test -->
+  <rect x="405" y="215" width="250" height="60" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="530" y="237" text-anchor="middle" fill="#64748b" font-size="10">$ kubectl exec hostpath-demo --</text>
+  <text x="530" y="254" text-anchor="middle" fill="#a3e635" font-size="11">curl localhost</text>
+  <text x="530" y="270" text-anchor="middle" fill="#10b981" font-size="10">&lt;h1&gt;From the Node!&lt;/h1&gt;</text>
+
+  <!-- YAML hint -->
+  <rect x="405" y="292" width="250" height="50" rx="6" fill="#1a1a2e" stroke="#475569" stroke-width="1"/>
+  <text x="530" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">volumes:</text>
+  <text x="530" y="328" text-anchor="middle" fill="#f59e0b" font-size="10">  hostPath: { path: /tmp/webdata }</text>
+
+  <!-- Defs -->
+  <defs>
+    <marker id="arrowYellow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowYellowBack" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+</svg>
